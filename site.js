@@ -71,6 +71,33 @@
         });
     }
 
+    const profileReveal = document.querySelector('[data-profile-reveal]');
+    const curtainLeft = profileReveal?.querySelector('.profile-curtain__panel--left');
+    const curtainRight = profileReveal?.querySelector('.profile-curtain__panel--right');
+    let curtainFrame = 0;
+    const updateCurtain = () => {
+        if (!profileReveal || !curtainLeft || !curtainRight || reduceMotion.matches || window.innerWidth <= 780) {
+            curtainFrame = 0;
+            return;
+        }
+        const top = profileReveal.getBoundingClientRect().top;
+        const start = window.innerHeight * .92;
+        const distance = window.innerHeight * .72;
+        const value = Math.max(0, Math.min((start - top) / distance, 1));
+        const offset = value * 102;
+        curtainLeft.style.transform = `translate3d(${-offset}%, 0, 0)`;
+        curtainRight.style.transform = `translate3d(${offset}%, 0, 0)`;
+        curtainFrame = 0;
+    };
+    const queueCurtain = () => {
+        if (!curtainFrame) curtainFrame = requestAnimationFrame(updateCurtain);
+    };
+    if (profileReveal) {
+        window.addEventListener('scroll', queueCurtain, { passive: true });
+        window.addEventListener('resize', queueCurtain);
+        updateCurtain();
+    }
+
     const originVideo = document.querySelector('.origin-video');
     const replay = document.querySelector('.origin-replay');
     if (originVideo) {

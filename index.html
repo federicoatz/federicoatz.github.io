@@ -128,7 +128,23 @@
             </div>
         </section>
 
-        <section class="profile-section" aria-labelledby="profile-title">
+        <div class="profile-reveal" data-profile-reveal>
+            <p class="visually-hidden" id="memory-title">A black-and-white diptych joining a childhood portrait and a present-day portrait. The caption reads: there's such a difference between us.</p>
+            <div class="profile-curtain" aria-hidden="true">
+                <div class="profile-curtain__panel profile-curtain__panel--left">
+                    <span class="profile-curtain__label">Personal archive / 01</span>
+                    <img src="assets/story/difference-diptych.webp" alt="" width="1448" height="1086" loading="lazy" decoding="async">
+                </div>
+                <div class="profile-curtain__panel profile-curtain__panel--right">
+                    <span class="profile-curtain__label">Then → now</span>
+                    <img src="assets/story/difference-diptych.webp" alt="" width="1448" height="1086" loading="lazy" decoding="async">
+                </div>
+            </div>
+            <figure class="memory-mobile" aria-labelledby="memory-title">
+                <img src="assets/story/difference-diptych.webp" alt="" width="1448" height="1086" loading="lazy" decoding="async">
+            </figure>
+
+            <section class="profile-section" aria-labelledby="profile-title">
             <div class="profile-copy">
                 <p class="section-kicker">Behind the papers</p>
                 <h2 id="profile-title">Economics gives me the questions. Experiments give me a way to test them.</h2>
@@ -161,7 +177,8 @@
                     <figcaption><span>World</span><span>Cagliari, Sardinia</span></figcaption>
                 </figure>
             </aside>
-        </section>
+            </section>
+        </div>
     </main>
 
     <footer>

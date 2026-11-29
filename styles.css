@@ -49,6 +49,7 @@ a:hover { color: var(--blue); text-decoration-color: currentColor; }
 :focus-visible { outline: 3px solid var(--coral); outline-offset: 4px; border-radius: 3px; }
 img, video { max-width: 100%; }
 button, input, select, textarea { font: inherit; }
+.visually-hidden { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important; }
 
 .scroll-progress { position: fixed; inset: 0 auto auto 0; z-index: 1000; width: 100%; height: 3px; transform: scaleX(0); transform-origin: 0 50%; background: linear-gradient(90deg, var(--blue), var(--coral)); pointer-events: none; }
 
@@ -134,6 +135,24 @@ nav a:hover::after, nav a[aria-current='page']::after, .nav-tools summary:hover:
 .news-text small { display: block; margin-top: 1rem; color: var(--muted); font-size: .78rem; line-height: 1.55; }
 .news-arrow { position: absolute; top: 50%; right: 1.65rem; color: var(--blue); font-size: 1rem; opacity: 0; transform: translate(-.5rem, .5rem); transition: opacity .25s ease, transform .25s var(--ease); }
 .news-item:hover .news-arrow { opacity: 1; transform: translate(0, 0); }
+
+/* The archive portrait opens like two shutters to reveal the biography below. */
+.profile-reveal { position: relative; isolation: isolate; overflow: clip; }
+.profile-curtain { position: absolute; inset: 0 0 auto; z-index: 5; height: clamp(560px, calc(75vw + 3.25rem), 950px); display: none; overflow: hidden; color: var(--paper); background: transparent; pointer-events: none; }
+.js .profile-curtain { display: block; }
+.profile-curtain__panel { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; background: #101010; transform: translate3d(0, 0, 0); will-change: transform; }
+.profile-curtain__panel--left { left: 0; border-right: 1px solid rgba(245, 234, 216, .12); }
+.profile-curtain__panel--right { right: 0; }
+.profile-curtain__panel img { position: absolute; top: 3.25rem; display: block; width: min(calc(100vw - 3rem), var(--max)); max-width: none; height: auto; }
+.profile-curtain__panel--left img { left: max(1.5rem, calc((100vw - var(--max)) / 2)); }
+.profile-curtain__panel--right img { right: max(1.5rem, calc((100vw - var(--max)) / 2)); }
+.profile-curtain__label { position: absolute; top: 1.35rem; z-index: 1; color: rgba(245, 234, 216, .64); font: 500 .62rem/1.3 var(--mono); letter-spacing: .11em; text-transform: uppercase; }
+.profile-curtain__panel--left .profile-curtain__label { left: max(1.5rem, calc((100vw - var(--max)) / 2)); }
+.profile-curtain__panel--right .profile-curtain__label { right: max(1.5rem, calc((100vw - var(--max)) / 2)); }
+.memory-mobile { width: 100%; display: block; padding: 2rem 1.5rem; background: #101010; }
+.memory-mobile img { display: block; width: min(100%, var(--max)); height: auto; margin-inline: auto; }
+.js .memory-mobile { display: none; }
+
 .profile-section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, .85fr); gap: clamp(3rem, 9vw, 8rem); align-items: start; padding: clamp(3rem, 7vw, 6rem) 0 clamp(6rem, 12vw, 10rem); border-top: 1px solid var(--line-strong); }
 .profile-copy > h2 { max-width: 15ch; }
 .intro-box { margin-top: 2rem; padding: 1.2rem 0 1.2rem 1.3rem; border-left: 3px solid var(--coral); color: var(--ink); font: italic 1.12rem/1.55 var(--display); }
@@ -349,6 +368,8 @@ footer { margin-top: auto; padding: 3rem 0 1.5rem; color: rgba(255,255,255,.7); 
     .portrait-shell { margin: auto; }
     .portrait-index { left: -1.35rem; }
     .hero-orbit--two { right: -7rem; }
+    .js .profile-curtain { display: none; }
+    .js .memory-mobile { display: block; padding-inline: 1rem; }
     .profile-section { grid-template-columns: 1fr; }
     .content-box { padding: 1.5rem; }
     .timeline-heading { display: block; }
@@ -387,6 +408,8 @@ footer { margin-top: auto; padding: 3rem 0 1.5rem; color: rgba(255,255,255,.7); 
     *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
     .js .reveal, .js .hero-kicker, .js .hero-title, .js .hero-lead, .js .hero-actions, .js .hero-identity, .js .portrait-shell { opacity: 1; transform: none; }
     .scroll-progress { display: none; }
+    .js .profile-curtain { display: none; }
+    .js .memory-mobile { display: block; }
 }
 
 /* Featured research tool */
