@@ -526,6 +526,22 @@ footer { margin-top: auto; padding: 3rem 0 1.5rem; color: rgba(255,255,255,.7); 
 .academic-directory a span { color: var(--blue); font: .7rem/1 var(--mono); }
 .academic-directory a span:last-child { margin-left: .3rem; font-size: 1rem; }
 .academic-page main section[id] { scroll-margin-top: 7rem; min-width: 0; }
+.academic-current { margin-bottom: clamp(4rem, 8vw, 7rem); }
+.current-position-card { position: relative; overflow: hidden; padding: clamp(1.7rem, 4vw, 3.2rem); color: var(--paper); background: var(--ink); box-shadow: var(--shadow); }
+.current-position-card::after { position: absolute; right: clamp(-8rem, -6vw, -3rem); bottom: clamp(-10rem, -8vw, -5rem); width: clamp(15rem, 29vw, 25rem); aspect-ratio: 1; border: 1px solid rgba(245,234,216,.12); border-radius: 50%; box-shadow: 0 0 0 4rem rgba(245,234,216,.025), 0 0 0 8rem rgba(245,234,216,.018); content: ''; pointer-events: none; }
+.current-position-topline { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: 1.2rem; border-bottom: 1px solid rgba(245,234,216,.2); color: rgba(245,234,216,.68); font: 600 .72rem/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.current-position-status { display: inline-flex; align-items: center; gap: .55rem; color: #f2cca4; }
+.current-position-status i { width: .55rem; aspect-ratio: 1; border-radius: 50%; background: var(--coral); box-shadow: 0 0 0 .25rem rgba(185,79,31,.2); }
+.current-position-layout { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 7vw, 6rem); align-items: end; padding-top: clamp(2.4rem, 5vw, 4.5rem); }
+.current-position-date { margin-bottom: 1rem; color: #f2cca4; font: 600 .75rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.academic-page main .current-position-card h3 { max-width: 10ch; color: var(--paper-bright); font-size: clamp(3rem, 6vw, 5.4rem); line-height: .92; letter-spacing: -.055em; }
+.current-position-institution { max-width: 42ch; margin-top: 1.6rem; color: rgba(245,234,216,.78); font-size: 1rem; line-height: 1.65; }
+.current-position-description { max-width: 55ch; padding-left: clamp(1.5rem, 3vw, 2.5rem); border-left: 1px solid rgba(245,234,216,.24); color: rgba(255,249,238,.88); font-size: 1.0625rem; line-height: 1.78; }
+.academic-path { margin-bottom: clamp(4rem, 7vw, 6rem); }
+.academic-path .academic-columns { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.academic-column-heading { padding-top: 1.2rem; border-top: 3px solid var(--blue); }
+.academic-column-heading .section-subhead { margin: 0 0 .7rem; }
+.academic-page .academic-column-heading h4 { color: var(--ink); font: 500 clamp(1.8rem, 3vw, 2.35rem)/1.1 var(--display); letter-spacing: -.03em; }
 .academic-columns { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); }
 .academic-page main h3 { margin: 0; color: var(--ink); font: 500 clamp(2rem, 3.5vw, 2.85rem)/1.08 var(--display); letter-spacing: -.035em; text-wrap: balance; }
 .chronology-heading { display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; }
@@ -549,6 +565,7 @@ footer { margin-top: auto; padding: 3rem 0 1.5rem; color: rgba(255,255,255,.7); 
 .academic-chronology .role-info__popup p { font-size: .9rem; line-height: 1.65; }
 .academic-chronology .timeline-item:has(.role-info[open]) { z-index: 2; }
 .academic-chronology .timeline-period { max-width: 28ch; padding-top: .2rem; font: .9rem/1.55 var(--sans); }
+.academic-postdocs .timeline-period { display: none; }
 .academic-chronology .timeline-detail p { max-width: 76ch; font-size: 1.0625rem; line-height: 1.75; }
 .academic-chronology .timeline-detail .degree-title { padding: .45rem .65rem; border-radius: 4px; font-size: 1.45rem; }
 .academic-chronology .timeline-detail .degree-title--doctorate { padding: .6rem .8rem; border-left: 4px solid var(--blue); font-size: 1.65rem; }
@@ -584,6 +601,11 @@ footer { margin-top: auto; padding: 3rem 0 1.5rem; color: rgba(255,255,255,.7); 
 .academic-page .education-entry--phd > p:not(.degree-label) { color: #f3e4d2; }
 .education-entry--phd a { color: var(--paper-bright); text-decoration-color: #dcb99e; }
 .education-entry--phd a:hover { text-decoration-color: currentColor; }
+.earlier-experience { margin: 2.8rem 0 0 1.8rem; padding: 1.4rem 0; border-block: 1px solid var(--line-strong); }
+.earlier-experience > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; margin-bottom: .8rem; color: var(--muted); font: .76rem/1.5 var(--mono); text-transform: uppercase; }
+.earlier-experience > div span { color: var(--blue); font-weight: 600; letter-spacing: .08em; }
+.academic-page .earlier-experience h4 { margin-bottom: .65rem; color: var(--ink); font: 500 1.45rem/1.2 var(--display); }
+.earlier-experience > p { font-size: .95rem; line-height: 1.7; }
 .academic-visiting { margin-top: 3.5rem; padding: clamp(1.5rem, 3.5vw, 2.75rem); border-top: 3px solid var(--green); background: rgba(139,97,20,.065); }
 .academic-visiting .section-kicker { color: #735014; }
 .visiting-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin-top: 2rem; }
@@ -607,6 +629,9 @@ footer { margin-top: auto; padding: 3rem 0 1.5rem; color: rgba(255,255,255,.7); 
     .academic-columns { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2rem; }
     .academic-education { padding-left: 1.5rem; }
     .appointment-meta { flex-direction: column; gap: .3rem; }
+    .academic-postdocs .timeline-item { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+    .academic-postdocs .timeline-date { padding-top: 0; }
+    .academic-postdocs .timeline-item::before { top: .6rem; }
 }
 @media (max-width: 780px) {
     .academic-opening { grid-template-columns: 1fr; gap: 2rem; padding-bottom: 2rem; }
@@ -614,8 +639,11 @@ footer { margin-top: auto; padding: 3rem 0 1.5rem; color: rgba(255,255,255,.7); 
     .academic-discipline br { display: none; }
     .academic-summary > p:last-child { max-width: 55ch; }
     .academic-directory { display: grid; grid-template-columns: 1fr 1fr; }
+    .current-position-layout { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 2.2rem; }
+    .current-position-description { padding: 1.6rem 0 0; border-top: 1px solid rgba(245,234,216,.24); border-left: 0; }
     .academic-columns { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
     .academic-education { padding-left: 0; border-left: 0; }
+    .earlier-experience { margin-left: 1.8rem; }
     .education-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.5rem; }
     .academic-page .education-entry--phd { grid-column: 1 / -1; }
     .visiting-grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }

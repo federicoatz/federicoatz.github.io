@@ -23,6 +23,9 @@
     const revealSelectors = [
         '.section-heading',
         '.news-item',
+        '.current-position-card',
+        '.education-entry',
+        '.earlier-experience',
         '.profile-copy',
         '.origin-note',
         '.content-box > h2:first-child',
