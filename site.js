@@ -85,7 +85,7 @@
         }
         const top = profileReveal.getBoundingClientRect().top;
         const start = window.innerHeight * .92;
-        const distance = window.innerHeight * .72;
+        const distance = window.innerHeight * .9;
         const value = Math.max(0, Math.min((start - top) / distance, 1));
         const offset = value * 102;
         curtainLeft.style.transform = `translate3d(${-offset}%, 0, 0)`;
