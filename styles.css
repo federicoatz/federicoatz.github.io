@@ -617,14 +617,21 @@ footer { margin-top: auto; padding: 3rem 0 1.5rem; color: rgba(255,255,255,.7); 
 .academic-conferences { margin-top: clamp(4rem, 7vw, 6rem); padding-top: 2.5rem; border-top: 1px solid var(--line-strong); }
 .academic-page .year-section { margin: 2rem 0; }
 .academic-page .year-title { margin-bottom: 1rem; font-size: .85rem; line-height: 1.5; }
-.academic-conferences > .year-section .conference-list { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.academic-conferences > .year-section .conference-list li { padding: 1.5rem 1.75rem; border: 1px solid var(--line-strong); border-top: 3px solid var(--blue); background: var(--paper-bright); color: var(--ink); font: 500 1.4rem/1.4 var(--display); }
-.academic-conferences > .year-section .conference-list li::before { content: none; }
 .academic-page .accordion-header { min-height: 64px; padding: 1.2rem 1.4rem; background: transparent; font-size: 1.05rem; }
 .academic-page .conference-table { font-size: 1rem; }
 .academic-page .conference-table th { padding: 1rem; font-size: .8rem; }
 .academic-page .conference-table td { padding: 1rem; line-height: 1.65; }
 .academic-page .conference-archive.open { max-height: none; }
+.academic-service { margin-top: clamp(4rem, 7vw, 6rem); padding-top: 2.5rem; border-top: 1px solid var(--line-strong); }
+.academic-service .academic-section-heading { display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; }
+.academic-service .academic-section-heading > p { color: var(--muted); font-size: .9rem; }
+.reviewer-journals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }
+.reviewer-journals li { min-width: 0; }
+.reviewer-journals a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1rem; min-height: 100%; padding: 1.5rem 1.75rem; border: 1px solid var(--line-strong); border-top: 3px solid var(--blue); color: var(--ink); background: var(--paper-bright); text-decoration: none; transition: border-color .2s ease, transform .2s ease; }
+.reviewer-journals a:hover { transform: translateY(-2px); border-color: var(--blue); }
+.reviewer-journals span { color: var(--blue); font: 600 .75rem/1.4 var(--mono); letter-spacing: .08em; }
+.reviewer-journals strong { font: 500 1.35rem/1.3 var(--display); letter-spacing: -.02em; }
+.reviewer-journals i { color: var(--blue); font-style: normal; }
 @media (max-width: 1000px) {
     .academic-columns { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2rem; }
     .academic-education { padding-left: 1.5rem; }
@@ -649,8 +656,8 @@ footer { margin-top: auto; padding: 3rem 0 1.5rem; color: rgba(255,255,255,.7); 
     .visiting-grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
     .visiting-grid .appointment-meta { flex-direction: row; }
     .academic-page main section[id] { scroll-margin-top: 2rem; }
-    .academic-conferences > .year-section .conference-list { grid-template-columns: 1fr; }
     .academic-page .accordion-content.open { padding: .75rem; }
+    .reviewer-journals { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 480px) {
     .academic-directory { grid-template-columns: 1fr; gap: 0; }
@@ -659,6 +666,8 @@ footer { margin-top: auto; padding: 3rem 0 1.5rem; color: rgba(255,255,255,.7); 
     .education-list { grid-template-columns: minmax(0, 1fr); }
     .academic-page .conference-table td { padding: .65rem 0; }
     .academic-page .conference-table td::before { font-size: .75rem; }
+    .academic-service .academic-section-heading { align-items: flex-start; flex-direction: column; gap: .75rem; }
+    .reviewer-journals a { padding: 1.25rem; }
 }
 
 /* Teaching — topics lead, with a chronological structure and separate support roles. */
